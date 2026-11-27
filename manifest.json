@@ -1,0 +1,9 @@
+{
+    "name": "KeepQuickbar",
+    "description": "Keep your whole quickbar on death, not just equipped items, on worlds that keep equipped items. Optional server config sync.",
+    "version_number": "1.0.0",
+    "website_url": "https://github.com/TimeHorizonDev/KeepQuickbar",
+    "dependencies": [
+        "denikson-BepInExPack_Valheim-5.4.2360"
+    ]
+}
