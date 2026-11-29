@@ -107,11 +107,15 @@ public class KeepQuickbar : BaseUnityPlugin
 			_keptFrom = null;
 
 			if (!_inDeath || !ShouldKeepQuickbar())
+			{
 				return;
+			}
 
 			Inventory inventory = __instance.GetInventory();
 			if (inventory == null)
+			{
 				return;
+			}
 
 			// With keep-equipped on, vanilla already keeps equipped items in place, so leave them to vanilla.
 			// Without it (only possible with Require Keep Equipped Modifier off), vanilla unequips everything
@@ -125,7 +129,9 @@ public class KeepQuickbar : BaseUnityPlugin
 			foreach (ItemDrop.ItemData item in items)
 			{
 				if (item != null && item.m_gridPos.y == QuickbarRow)
+				{
 					TryKeep(item, vanillaKeepsEquipped);
+				}
 			}
 
 			if (_keepExtendedQuickSlots.Value)
@@ -135,12 +141,16 @@ public class KeepQuickbar : BaseUnityPlugin
 				{
 					// Only items that are really in this inventory list right now.
 					foreach (ItemDrop.ItemData item in quickSlotItems.Where(i => i != null && items.Contains(i)))
+					{
 						TryKeep(item, vanillaKeepsEquipped);
+					}
 				}
 			}
 
 			if (_keptItems.Count == 0)
+			{
 				return;
+			}
 
 			items.RemoveAll(item => _keptItems.Contains(item));
 			_keptFrom = inventory;
@@ -168,11 +178,17 @@ public class KeepQuickbar : BaseUnityPlugin
 		{
 			// Vanilla never drops quest items, so they stay in the inventory as they are.
 			if (item.m_shared.m_questItem)
+			{
 				return;
+			}
 			if (item.m_equipped && vanillaKeepsEquipped)
+			{
 				return;
+			}
 			if (!_keptItems.Contains(item))
+			{
 				_keptItems.Add(item);
+			}
 		}
 
 		/// <summary>
@@ -191,19 +207,25 @@ public class KeepQuickbar : BaseUnityPlugin
 						Type api = info.Instance.GetType().Assembly.GetType("AzuExtendedPlayerInventory.API");
 						MethodInfo method = api == null ? null : AccessTools.Method(api, "GetQuickSlotsItems", Type.EmptyTypes);
 						if (method != null && method.IsStatic && method.ReturnType == typeof(List<ItemDrop.ItemData>))
+						{
 							s_azuEPIQuickSlotItems = AccessTools.MethodDelegate<Func<List<ItemDrop.ItemData>>>(method);
+						}
 					}
 					catch (Exception e)
 					{
 						ModLogger.LogWarning($"Compatibility: {e.Message}");
 					}
 					if (s_azuEPIQuickSlotItems == null)
+					{
 						ModLogger.LogWarning("Compatibility: Could not find AzuExtendedPlayerInventory.API.GetQuickSlotsItems. Its quick slots are not kept.");
+					}
 				}
 			}
 
 			if (s_azuEPIQuickSlotItems == null)
+			{
 				return s_noItems;
+			}
 
 			try
 			{
@@ -255,11 +277,15 @@ public class KeepQuickbar : BaseUnityPlugin
 				ModLogger.LogWarning($"No room to keep {item.m_shared.m_name}; dropping it at the player's position.");
 				Player player = Player.m_localPlayer;
 				if (player != null)
+				{
 					ItemDrop.DropItem(item, item.m_stack, player.transform.position + Vector3.up, Quaternion.identity);
+				}
 			}
 
 			if (changed)
+			{
 				s_inventoryChanged?.Invoke(inventory, false, false);
+			}
 		}
 	}
 
@@ -270,12 +296,18 @@ public class KeepQuickbar : BaseUnityPlugin
 	internal static bool ShouldKeepQuickbar()
 	{
 		if (!_isEnabled.Value || ZoneSystem.instance == null)
+		{
 			return false;
+		}
 		// Vanilla keeps everything with DeathKeepInventory; nothing to do.
 		if (ZoneSystem.instance.GetGlobalKey(GlobalKeys.DeathKeepInventory))
+		{
 			return false;
+		}
 		if (_requireKeepEquipModifier.Value && !ZoneSystem.instance.GetGlobalKey(GlobalKeys.DeathKeepEquip))
+		{
 			return false;
+		}
 		return true;
 	}
 
@@ -291,7 +323,9 @@ public class KeepQuickbar : BaseUnityPlugin
 		{
 			MethodInfo method = AccessTools.Method(typeof(Inventory), name, parameters);
 			if (method != null)
+			{
 				return AccessTools.MethodDelegate<T>(method);
+			}
 		}
 		catch (Exception e)
 		{
