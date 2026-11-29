@@ -16,7 +16,7 @@ internal static class PluginDetails
 	public const string AUTHOR = "TimeHorizon";
 	public const string NAME = "KeepQuickbar";
 	public const string GUID = AUTHOR + "." + NAME;
-	public const string VERSION = "1.0.0";
+	public const string VERSION = "1.0.1";
 	// Oldest version that can join a server running this version (and vice versa). Raise this only when
 	// a release changes what the synced settings mean.
 	public const string MINIMUM_REQUIRED_VERSION = "1.0.0";

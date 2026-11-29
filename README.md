@@ -2,16 +2,15 @@
 
 Valheim's death penalty settings can keep your equipped items when you die. That helps if you were holding your weapon and wearing your armor, but if you had nothing equipped (you were swimming, sitting at a fire, or had just swapped gear), you still lose everything and have to run back to your tombstone with empty hands.
 
-This mod extends that same world setting to your whole quickbar. When the world keeps equipped items, everything in the quickbar (the top row of your inventory, the slots bound to keys 1-8) also stays with you, in the same slots. The rest of your inventory goes to your tombstone as usual.
+This mod extends that same world setting to your whole quickbar, providing a more consistent experience. When the world keeps equipped items, everything in the quickbar (the top row of your inventory, the slots bound to keys 1-8) also stays with you, in the same slots. The rest of your inventory goes to your tombstone as usual.
 
 ## Features
 
 - **Keeps the quickbar on death.** Items in the top inventory row stay in their slots instead of going to your tombstone.
-- **Follows the world's death penalty.** By default the quickbar is only kept on worlds that already keep equipped items (the vanilla `DeathKeepEquip` world key, set by the Very Easy death penalty). On other worlds, death works exactly as in vanilla.
+- **Follows the world's death penalty.** By default the quickbar is only kept on worlds that already keep equipped items (the vanilla `DeathKeepEquip` world key, set by the Casual and Very Easy death penalty).
 - **Equipped items work as in vanilla.** Equipped items anywhere in your inventory are kept by the game as usual; this mod only adds the quickbar items that aren't equipped.
 - **Item-deleting penalties.** If the world deletes items on death as well as keeping equipped items, quickbar items are kept, not deleted.
-- **No empty tombstones.** If everything you carried was equipped or in your quickbar, nothing is left to drop and no tombstone stays behind (the game skips or removes empty tombstones on its own).
-- **Leaves other tombstones alone.** Only your own death is affected. The item set console command, which also creates a tombstone, keeps vanilla behavior.
+- **No empty tombstones.** If everything you carried was equipped or in your quickbar, nothing is left to drop and no tombstone stays behind.
 
 ## Installation
 
