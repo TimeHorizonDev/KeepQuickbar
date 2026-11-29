@@ -83,7 +83,11 @@ What players see:
 
 ## More mods by TimeHorizon
 
+<!-- pack:more-mods -->
+- **Varða Skyroads** ([GitHub](https://github.com/TimeHorizonDev/VardaSkyroads)): a fixed network of guarded, rune-carved cairns; defeat a stone's guard, rise up its beam, and fly to the stones you know.
+- **ForsakenAnywhere** ([GitHub](https://github.com/TimeHorizonDev/ForsakenAnywhere)): build an Eikthyr offering altar and Forsaken trophy stones anywhere, for random-spawn playthroughs.
 - **NonCombatStamina** ([Hexium](https://valheim.hexium.gg/mods/TimeHorizon/NonCombatStamina), [GitHub](https://github.com/TimeHorizonDev/NonCombatStamina)): unlimited stamina while out of combat for running, jumping, sneaking, riding and using tools, with per-action toggles.
+<!-- /pack:more-mods -->
 
 ## Building from source
 
@@ -92,7 +96,7 @@ This project targets .NET Framework 4.8 and needs a Valheim install with BepInEx
 1. Copy `Environment.props.example` to `Environment.props` and set `ValheimDir` (and the other paths if yours differ). `Environment.props` is git-ignored.
 2. Build the Release configuration with Visual Studio or MSBuild (`msbuild KeepQuickbar.csproj /restore /p:Configuration=Release`).
 3. The output is `bin\Release\KeepQuickbar.dll`, with ServerSync already merged in. The build runs the .NET, code-style and SonarAnalyzer.CSharp analyzers; a release build should have no warnings.
-4. To build the Hexium/Thunderstore zip, run `.\pack.ps1`. It writes `..\_Publish\TimeHorizon-KeepQuickbar-<version>.zip` and generates the store README at pack time.
+4. To build store zips, run `.\pack.ps1` (Hexium and Thunderstore) or `.\pack.ps1 -Store Hexium` / `.\pack.ps1 -Store Thunderstore`. Each zip is written to `..\_Publish\TimeHorizon-KeepQuickbar-<version>-<Store>.zip`. The store README is generated at pack time with that store's links only, and without GitHub links.
 
 If `..\Build\VerifyVanillaAccess.targets` exists next to the project folder (the author's setup), each build also checks that the DLL never touches a non-public game member directly. Builds without that folder skip the check.
 
