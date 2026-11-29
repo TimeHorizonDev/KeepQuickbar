@@ -83,7 +83,7 @@ What players see:
 
 ## More mods by TimeHorizon
 
-- **NonCombatStamina** ([Hexium](https://valheim.hexium.gg/mods/TimeHorizon/NonCombatStamina)): unlimited stamina while out of combat for running, jumping, sneaking, riding and using tools, with per-action toggles.
+- **NonCombatStamina** ([Hexium](https://valheim.hexium.gg/mods/TimeHorizon/NonCombatStamina), [GitHub](https://github.com/TimeHorizonDev/NonCombatStamina)): unlimited stamina while out of combat for running, jumping, sneaking, riding and using tools, with per-action toggles.
 
 ## Building from source
 
