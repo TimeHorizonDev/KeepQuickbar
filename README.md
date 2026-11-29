@@ -102,9 +102,9 @@ If `..\Build\VerifyVanillaAccess.targets` exists next to the project folder (the
 
 If `Environment.props` is missing, the project falls back to `..\..\ValheimDev` relative to the project directory, with the usual `valheim_Data\Managed`, `publicized_assemblies`, `BepInEx\core` and `unstripped_corlib` layout.
 
-## Support
+## Bugs and suggestions
 
-Please file bug reports at https://github.com/TimeHorizonDev/KeepQuickbar/issues.
+Share bug reports on [Issues](https://github.com/TimeHorizonDev/ValheimMods/issues) and ideas on [Discussions](https://github.com/TimeHorizonDev/ValheimMods/discussions).
 
 ## License
 
