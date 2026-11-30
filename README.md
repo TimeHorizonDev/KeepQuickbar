@@ -60,7 +60,7 @@ What players see:
 
 ## Compatibility
 
-- **Game version.** Built for Valheim 1.0.31.
+- **Game version.** Built for Valheim 1.0.32.
 - **Client and server.** Install it on your own game. Installing it on the server is optional and adds config sync and locking (see [Server setup](#server-setup)).
 - **Works on vanilla servers.** Your own client creates your tombstone, so the server can run without the mod. The world's death penalty keys are sent to every client by the game, so the mod sees the server's setting.
 - **Optional for players.** A server running the mod controls the settings for players who have it. Other players can join and use the vanilla death penalty.
