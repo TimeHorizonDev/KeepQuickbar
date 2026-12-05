@@ -90,7 +90,7 @@ This project targets .NET Framework 4.8 and needs a Valheim install with BepInEx
 1. Copy `Environment.props.example` to `Environment.props` and set `ValheimDir` (and the other paths if yours differ). `Environment.props` is git-ignored.
 2. Build the Release configuration with Visual Studio or MSBuild (`msbuild KeepQuickbar.csproj /restore /p:Configuration=Release`).
 3. The output is `bin\Release\KeepQuickbar.dll`, with ServerSync already merged in. The build runs the .NET, code-style and SonarAnalyzer.CSharp analyzers; a release build should have no warnings.
-4. To build store zips, run `.\pack.ps1` (Hexium and Thunderstore) or `.\pack.ps1 -Store Hexium` / `.\pack.ps1 -Store Thunderstore`. Each zip is written to `..\_Publish\TimeHorizon-KeepQuickbar-<version>-<Store>.zip`. The store README is generated at pack time with that store's links only.
+4. To build store zips, run the shared pack script from the author's tools folder next to the project (`..\Build`): `..\Build\Publish\Pack-Mod.ps1 -Mod KeepQuickbar` (Hexium and Thunderstore), or add `-Store Hexium` / `-Store Thunderstore`. This mod's packing settings are in `pack.json`. Each zip is written to `..\_Publish\TimeHorizon-KeepQuickbar-<version>-<Store>.zip`. The store README is generated at pack time with that store's links only.
 
 If `..\Build\VerifyVanillaAccess.targets` exists next to the project folder (the author's setup), each build also checks that the DLL never touches a non-public game member directly. Builds without that folder skip the check.
 
