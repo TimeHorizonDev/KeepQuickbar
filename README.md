@@ -75,14 +75,6 @@ What players see:
 | Creature Level and Loot Control (Smoothbrain) | 5.0.7 | Compatible | Items its config marks as kept on death stay kept. KeepQuickbar runs after CLLC's death handling, so the two work together. |
 | HUDCompass (Neobotics) | 1.2.1 | Compatible | KeepQuickbar runs before it, so its "remove the death pin when no tombstone was created" option still sees the right item count. |
 
-## More mods by TimeHorizon
-
-<!-- pack:more-mods -->
-- **Varða Skyroads** ([Hexium](https://valheim.hexium.gg/mods/TimeHorizon/VardaSkyroads), [GitHub](https://github.com/TimeHorizonDev/VardaSkyroads)): a fixed network of guarded, rune-carved cairns; defeat a stone's guard, rise up its beam, and fly to the stones you know.
-- **ForsakenAnywhere** ([Hexium](https://valheim.hexium.gg/mods/TimeHorizon/ForsakenAnywhere), [GitHub](https://github.com/TimeHorizonDev/ForsakenAnywhere)): build an Eikthyr offering altar and Forsaken trophy stones anywhere, for random-spawn playthroughs.
-- **NonCombatStamina** ([Hexium](https://valheim.hexium.gg/mods/TimeHorizon/NonCombatStamina), [GitHub](https://github.com/TimeHorizonDev/NonCombatStamina)): unlimited stamina while out of combat for running, jumping, sneaking, riding and using tools, with per-action toggles.
-<!-- /pack:more-mods -->
-
 ## Building from source
 
 This project targets .NET Framework 4.8 and needs a Valheim install with BepInEx plus publicized `assembly_valheim` and `assembly_utils` assemblies.
