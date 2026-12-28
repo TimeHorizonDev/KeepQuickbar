@@ -8,7 +8,7 @@ using BepInEx.Bootstrap;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
-using ServerSync;
+using Jotunn.Utils;
 using UnityEngine;
 
 internal static class PluginDetails
@@ -17,28 +17,20 @@ internal static class PluginDetails
 	public const string NAME = "KeepQuickbar";
 	public const string GUID = AUTHOR + "." + NAME;
 	public const string VERSION = "1.0.1";
-	// Oldest version that can join a server running this version (and vice versa). Raise this only when
-	// a release changes what the synced settings mean.
-	public const string MINIMUM_REQUIRED_VERSION = "1.0.0";
+	public const string MINIMUM_JOTUNN_VERSION = "2.30.3";
 	public const string DESC = "Keep your whole quickbar on death when the world keeps equipped items.";
 }
 
 [BepInPlugin(PluginDetails.GUID, PluginDetails.NAME, PluginDetails.VERSION)]
+[BepInDependency(Jotunn.Main.ModGuid, PluginDetails.MINIMUM_JOTUNN_VERSION)]
+// Checked only when both sides have the mod. A different patch still connects.
+[NetworkCompatibility(CompatibilityLevel.VersionCheckOnly, VersionStrictness.Minor)]
+// On a server that does not run this mod, each player's own settings stay in effect.
+[SynchronizationMode(AdminOnlyStrictness.IfOnServer)]
 public class KeepQuickbar : BaseUnityPlugin
 {
 	public static readonly ManualLogSource ModLogger = BepInEx.Logging.Logger.CreateLogSource(PluginDetails.NAME);
 	public static bool IsDedicatedServer => SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null;
-
-	// ServerSync (merged into this DLL by ILRepack). The name is the sync channel and must never change.
-	// ModRequired is false, so vanilla clients can still join a server that runs this mod, and a client
-	// with this mod can still join a vanilla server (its own config applies there).
-	internal static readonly ConfigSync ConfigSync = new ConfigSync(PluginDetails.GUID)
-	{
-		DisplayName = PluginDetails.NAME,
-		CurrentVersion = PluginDetails.VERSION,
-		MinimumRequiredVersion = PluginDetails.MINIMUM_REQUIRED_VERSION,
-		ModRequired = false
-	};
 
 	// The quickbar is inventory row 0 (the slots bound to keys 1-8). Inventory.GetBoundItems uses the same test.
 	internal const int QuickbarRow = 0;
@@ -341,20 +333,14 @@ public class KeepQuickbar : BaseUnityPlugin
 		Justification = "BepInEx calls the instance Awake once per plugin; it must publish the config entries to the static Harmony patch code.")]
 	public void Awake()
 	{
-		// Config and ServerSync are set up on clients and dedicated servers alike, so a server running the
-		// mod can send (and, when locked, enforce) its values. Gameplay patches are client-only: the dying
+		// Config is set up on clients and dedicated servers alike, so a server running the
+		// mod can send its values. Gameplay patches are client-only: the dying
 		// player's own client creates the tombstone and owns its inventory.
-		ConfigEntry<bool> lockConfiguration = Config.Bind("General", "Lock Configuration", true, "Set on the server. When on, the server's values for the synced settings are enforced on every player and only server admins can change them. When off, players can change the synced settings in game and the change applies to everyone on the server. Has no effect on servers without this mod.");
-		ConfigSync.AddLockingConfigEntry(lockConfiguration);
+		_isEnabled = Config.Bind("General", "Keep Quickbar On Death", true, SyncedSetting("When on, items in your quickbar (the top inventory row, keys 1-8) stay in their slots when you die instead of going to your tombstone or being deleted. Synced with the server."));
 
-		_isEnabled = Config.Bind("General", "Keep Quickbar On Death", true, "When on, items in your quickbar (the top inventory row, keys 1-8) stay in their slots when you die instead of going to your tombstone or being deleted. Synced with the server.");
-		ConfigSync.AddConfigEntry(_isEnabled);
+		_requireKeepEquipModifier = Config.Bind("General", "Require Keep Equipped Modifier", true, SyncedSetting("When on (the default), the quickbar is only kept on worlds where the vanilla death penalty keeps equipped items (the DeathKeepEquip world key, set by the Very Easy death penalty or the keep equipped modifier). When off, the quickbar is kept on every world, whatever its death penalty. Synced with the server."));
 
-		_requireKeepEquipModifier = Config.Bind("General", "Require Keep Equipped Modifier", true, "When on (the default), the quickbar is only kept on worlds where the vanilla death penalty keeps equipped items (the DeathKeepEquip world key, set by the Very Easy death penalty or the keep equipped modifier). When off, the quickbar is kept on every world, whatever its death penalty. Synced with the server.");
-		ConfigSync.AddConfigEntry(_requireKeepEquipModifier);
-
-		_keepExtendedQuickSlots = Config.Bind("General", "Keep Extended Quick Slots", true, "When on, items in AzuExtendedPlayerInventory's quick slots (its extra hotkeyed slots) are kept along with the quickbar, under the same rules. Has no effect without that mod. Synced with the server.");
-		ConfigSync.AddConfigEntry(_keepExtendedQuickSlots);
+		_keepExtendedQuickSlots = Config.Bind("General", "Keep Extended Quick Slots", true, SyncedSetting("When on, items in AzuExtendedPlayerInventory's quick slots (its extra hotkeyed slots) are kept along with the quickbar, under the same rules. Has no effect without that mod. Synced with the server."));
 
 		if (IsDedicatedServer)
 		{
@@ -363,5 +349,12 @@ public class KeepQuickbar : BaseUnityPlugin
 		}
 
 		_harmony.PatchAll(Assembly.GetExecutingAssembly());
+	}
+
+	private static ConfigDescription SyncedSetting(string description)
+	{
+		ConfigurationManagerAttributes attributes = new ConfigurationManagerAttributes();
+		attributes.IsAdminOnly = true;
+		return new ConfigDescription(description, null, attributes);
 	}
 }

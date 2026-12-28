@@ -1,9 +1,10 @@
 {
     "name": "KeepQuickbar",
-    "description": "Keep your whole quickbar on death when the world keeps equipped items. Optional server config sync.",
+    "description": "Keep your whole quickbar on death when the world keeps equipped items. Optional server config sync. Requires Jötunn.",
     "version_number": "1.0.1",
     "website_url": "https://github.com/TimeHorizonDev/KeepQuickbar",
     "dependencies": [
-        "denikson-BepInExPack_Valheim-5.4.2360"
+        "denikson-BepInExPack_Valheim-5.4.2360",
+        "ValheimModding-Jotunn-2.30.3"
     ]
 }

@@ -2,6 +2,7 @@
 
 ## 1.0.1
 
+- Server config sync now uses Jötunn.
 - Documentation and packaging fixes. No gameplay changes.
 - For Valheim 1.0.32.
 
