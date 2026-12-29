@@ -1,6 +1,10 @@
 # KeepQuickbar
 
-When a world keeps equipped items on death, KeepQuickbar also keeps everything in your quickbar — the top row of your inventory, the slots bound to keys 1-8 — in the same slots. The rest of your inventory goes to your tombstone as usual.
+When you die, whatever is on your quickbar stays with you. The rest of your inventory drops into your tombstone the way it always has, so death still costs you something. You just don't lose the tools you need to go get it back.
+
+Valheim's casual difficulty setting lets you keep your equipped items on death, but only what you're wearing or holding at that moment. Die while carrying a pickaxe, or with your hands empty, and you respawn without a weapon. Most survival games solve this a better way. You keep a small, deliberate set of gear (your hotbar) and drop the rest of your pack. That's easy to understand, plus you control what's on the line, because you choose what goes on your quickbar.
+
+The result is that you get back up and keep playing the same game you were playing before. A death still costs you a trip back for loot, but avoids the gearless corpse run that breaks the flow.
 
 ## Features
 

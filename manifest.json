@@ -1,6 +1,6 @@
 {
     "name": "KeepQuickbar",
-    "description": "Keep your whole quickbar on death when the world keeps equipped items. Optional server config sync. Requires Jötunn.",
+    "description": "Keep your quickbar when you die. Everything else drops in your tombstone as usual, so you get back up with your weapon in hand instead of starting a naked corpse run. Optional server config sync.",
     "version_number": "1.0.1",
     "website_url": "https://github.com/TimeHorizonDev/KeepQuickbar",
     "dependencies": [
