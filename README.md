@@ -96,4 +96,4 @@ Share bug reports on [Issues](https://github.com/TimeHorizonDev/ValheimMods/issu
 
 ## License
 
-KeepQuickbar is released under the MIT License. See [LICENSE](LICENSE).
+KeepQuickbar is released under the MIT License. See [LICENSE](https://github.com/TimeHorizonDev/KeepQuickbar/blob/main/LICENSE).
