@@ -93,7 +93,3 @@ If `Environment.props` is missing, the project falls back to `..\..\ValheimDev` 
 ## Bugs and suggestions
 
 Share bug reports on [Issues](https://github.com/TimeHorizonDev/ValheimMods/issues) and ideas on [Discussions](https://github.com/TimeHorizonDev/ValheimMods/discussions).
-
-## License
-
-KeepQuickbar is released under the MIT License. See [LICENSE](LICENSE).
